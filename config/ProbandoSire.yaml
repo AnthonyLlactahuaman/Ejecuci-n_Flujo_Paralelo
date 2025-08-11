@@ -1,0 +1,7 @@
+# Perfil para la base de datos "WTW_Reaseguros"
+database: "ProbandoSire"
+
+# Ruta de la carpeta por defecto donde se encuentran los archivos TXT
+txt_limpieza: 'T:\Proyectos\SIRE_PERU\Pruebas Auto'
+txt_carga_SUNAT: '\\pelimfstaxlegal\TaxTechnology\Proyectos\SIRE_PERU\Pruebas Auto\SUNAT.txt'
+txt_carga_CIA: '\\pelimfstaxlegal\TaxTechnology\Proyectos\SIRE_PERU\Pruebas Auto\Cia.TXT'

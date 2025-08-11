@@ -1,0 +1,100 @@
+# Pasos comunes a todas las ejecuciones
+  # Estos son los 4 pasos que realiza el bot, si quieres omitir un paso eliminalo del archivo de configuración correspondiente
+steps:
+  - clean_txt
+  - exec_procs
+  - LastClean
+  - Vizualizacion
+
+# Parámetros de conexión a la BD
+driver: "SQL Server"
+server: "PELIMTS07"
+username: "sa"
+password: "yulylb1905"
+  # el nombre de la base de datos debe ser completado en el archivo de configuración correspondiente
+  # Ejemplo: database: "SIRE_LOREAL"
+database: ""
+
+# Ruta de la carpeta donde se encuentra todos los archivos que deseas limpiar (usar ruta normal)
+  # Ejemplo: 'T:\Proyectos\SIRE_PERU\Pruebas Auto'
+txt_limpieza: ''
+
+# Ruta exacta del archivo de la Propuesta de SUNAT (usar ruta de servidor)
+  # Ejemplo: txt_carga_SUNAT:'\\pelimfstaxlegal\TaxTechnology\Proyectos\SIRE_PERU\Pruebas Auto\SUNAT.txt'
+txt_carga_SUNAT: ''
+# Ruta exacta del archivo de la CIA (usar ruta de servidor)
+  # Ejemplo: txt_carga_CIA:'\\pelimfstaxlegal\TaxTechnology\Proyectos\SIRE_PERU\Pruebas Auto\Cia.TXT'
+txt_carga_CIA: ''
+# Ruta de la carpeta donde se extraeran las tablas finales (usar ruta de servidor)
+  # Ejemplo: ruta_export:'\\pelimfstaxlegal\TaxTechnology\Proyectos\SIRE_PERU\Pruebas Auto'
+ruta_export: ''
+
+# Cabeceras de Tablas que deben estar en los archivos finales
+  # Ejemplo: Conciliacion: 'ORIGEN|CONTROL_COLUMNAS|COMENTARIO_KPMG|...'
+Concialiacion: ''
+Duplicados_Cia: ''
+Duplicados_Sunat: ''
+Diferencia_Montos: ''
+
+# Tolerancia para la diferencia de montos (formato: %.%)
+Tolerance: 1.0
+
+# Lista de SP en orden. Pueden ser strings o dicts con params.
+procedures:
+  - name: sp_RVIE_Crear_Tabla_Sunat
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_Crear_Tabla_Cia
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_CargarDatosSunat
+    params:
+      Periodo: "{{Periodo}}"
+      Ruta: "{{txt_carga_SUNAT}}"
+  - name: sp_RVIE_CargarDatosCia
+    params:
+      Periodo: "{{Periodo}}"
+      Ruta: "{{txt_carga_CIA}}"
+  - name: sp_RVIE_ActualizarCAR
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_DuplicadosSunat
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_DuplicadosCia
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_Conciliacion_Match
+    params:
+      Periodo: "{{Periodo}}"
+      Tolerance: "{{Tolerance}}"
+  - name: sp_RVIE_Conciliacion_NoMatch
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_Poblar_CTE_CIA
+    params:
+      Periodo: "{{Periodo}}"
+      Tolerance: "{{Tolerance}}"
+  - name: sp_RVIE_Poblar_CTE_SUNAT
+    params:
+      Periodo: "{{Periodo}}"
+      Tolerance: "{{Tolerance}}"
+  - name: sp_RVIE_Insertar_Conciliacion
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_Actualizar_ControlColumnas
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_RecalculoImporteTotal
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_DiferenciasMontos
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_DiferenciasTipoCambio
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_ExportarTablas
+    params:
+      ruta_export: "{{ruta_export}}"
+      Periodo: "{{Periodo}}"

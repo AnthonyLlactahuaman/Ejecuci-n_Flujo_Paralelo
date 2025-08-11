@@ -1,0 +1,64 @@
+database: "SIRE_IBK"
+
+steps:
+  - clean_txt
+
+txt_limpieza: 'C:\Users\allactahuaman\Downloads\Proyectos\SIRE - Limp - TC'
+txt_carga_SUNAT: '\\pelimfstaxlegal\TaxTechnology\Proyectos\SIRE_PERU\Pruebas Auto\SUNAT.txt'
+txt_carga_CIA: '\\pelimfstaxlegal\TaxTechnology\Proyectos\SIRE_PERU\Pruebas Auto\Cia.TXT'
+ruta_export: '\\pelimfstaxlegal\TaxTechnology\Proyectos\SIRE_PERU\Pruebas Auto'
+
+Conciliacion: 'ORIGEN|CONTROL_COLUMNAS|COMENTARIO_KPMG|ORIGEN_APLICATIVO|APLICACION|STATUS|RUC_EMI|RAZON_EMI|PERIODO|CAR|FECHA_EMI|FECHA_VCTO|TIPO_CP|SERIE|NUMERO_CP|NUMERO_FINAL|TIPO_DOC|NUMERO_DOC|RAZON_CLI|VAL_FAC_EXP|BI_GRAV|DSCTO_BI|IGV_IPM|DSCTO_IGV_IPM|MTO_EXO|MTO_INA|ISC|BI_GRAV_IVAP|IVAP|ICBPER|OTROS_TRIB|TOTAL_CP|MONEDA|TIPO_CB|FECHA_EMI_MOD|TIPO_CP_MOD|SERIE_CP_MOD|NUMERO_CP_MOD|ID_PROYECTO|TIPO_NOTA|EST_COMP|VALOR_FOB_EMB|VALOR_OP_GRA|TIPO_OPE|DAM_CP|CLU|DIF_FECHA_EMISION|DIF_TIPO_DOC_CLIENTE|DIF_NUMERO_DOC_CLIENTE|DIF_VAL_FAC_EXP|DIF_BI_GRAV|DIF_DSCTO_BI|DIF_IGV_IPM|DIF_DSCTO_IGV_IPM|DIF_MTO_EXO|DIF_MTO_INA|DIF_ISC|DIF_BI_GRAV_IVAP|DIF_IVAP|DIF_ICBPER|DIF_OTROS_TRIB|DIF_TOTAL_CP|DIF_MONEDA|DIF_TIPO_CB|DIF_FECHA_EMI_MOD|DIF_TIPO_CP_MOD|DIF_SERIE_CP_MOD|DIF_NUMERO_CP_MOD'
+Duplicados_Cia: 'RUC_EMI|RAZON_EMI|PERIODO|CAR|FECHA_EMI|FECHA_VCTO|TIPO_CP|SERIE|NUMERO_CP|NUMERO_FINAL|TIPO_DOC|NUMERO_DOC|RAZON_CLI|VAL_FAC_EXP|BI_GRAV|DSCTO_BI|IGV_IPM|DSCTO_IGV_IPM|MTO_EXO|MTO_INA|ISC|BI_GRAV_IVAP|IVAP|ICBPER|OTROS_TRIB|TOTAL_CP|MONEDA|TIPO_CB|FECHA_EMI_MOD|TIPO_CP_MOD|SERIE_CP_MOD|NUMERO_CP_MOD|ID_PROYECTO|TIPO_NOTA|EST_COMP|SUNAT|OP_GRATIS|TIPO_OP'
+Duplicados_Sunat: 'RUC_EMI|RAZON_EMI|PERIODO|CAR|FECHA_EMI|FECHA_VCTO|TIPO_CP|SERIE|NUMERO_CP|NUMERO_FINAL|TIPO_DOC|NUMERO_DOC|RAZON_CLI|VAL_FAC_EXP|BI_GRAV|DSCTO_BI|IGV_IPM|DSCTO_IGV_IPM|MTO_EXO|MTO_INA|ISC|BI_GRAV_IVAP|IVAP|ICBPER|OTROS_TRIB|TOTAL_CP|MONEDA|TIPO_CB|FECHA_EMI_MOD|TIPO_CP_MOD|SERIE_CP_MOD|NUMERO_CP_MOD|ID_PROYECTO|TIPO_NOTA|EST_COMP|VALOR_FOB_EMB|VALOR_OP_GRA|TIPO_OPE|DAM_CP|CLU'
+Diferencia_Montos: ''
+
+procedures:
+  - name: sp_RVIE_Crear_Tabla_Sunat
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_Crear_Tabla_Cia
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_CargarDatosSunat
+    params:
+      Periodo: "{{Periodo}}"
+      Ruta: "{{txt_carga_SUNAT}}"
+  - name: sp_RVIE_CargarDatosCia
+    params:
+      Periodo: "{{Periodo}}"
+      Ruta: "{{txt_carga_CIA}}"
+  - name: sp_RVIE_DuplicadosSunat
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_DuplicadosCia
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_Conciliacion_Match
+    params:
+      Periodo: "{{Periodo}}"
+      Tolerance: "{{Tolerance}}"
+  - name: sp_RVIE_Conciliacion_NoMatch
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_Poblar_CTE_CIA
+    params:
+      Periodo: "{{Periodo}}"
+      Tolerance: "{{Tolerance}}"
+  - name: sp_RVIE_Poblar_CTE_SUNAT
+    params:
+      Periodo: "{{Periodo}}"
+      Tolerance: "{{Tolerance}}"
+  - name: sp_RVIE_Insertar_Conciliacion
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_Actualizar_ControlColumnas
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_Comentarios_Conciliacion
+    params:
+      Periodo: "{{Periodo}}"
+  - name: sp_RVIE_ExportarTablas
+    params:
+      ruta_export: "{{ruta_export}}"
+      Periodo: "{{Periodo}}"
